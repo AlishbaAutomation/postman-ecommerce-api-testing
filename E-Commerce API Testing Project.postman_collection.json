@@ -1,0 +1,550 @@
+{
+  "info": {
+    "_postman_id": "0faa15a0-1345-4bcd-a723-dfd7698ddc32",
+    "name": "E-Commerce API Testing Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56239832",
+    "_collection_link": "https://go.postman.co/collection/56239832-0faa15a0-1345-4bcd-a723-dfd7698ddc32?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login Request Copy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\",function(){\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "const response=pm.response.json();\r",
+                  "pm.test(\"Access token exists\",function()\r",
+                  " {\r",
+                  "pm.expect(response.accessToken).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Refresh Token exist\",function(){\r",
+                  "    pm.expect(response.refreshToken).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"User ID exist\",function(){\r",
+                  "    pm.expect(response.id).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"First name exist\",function(){\r",
+                  "    pm.expect(response.firstName).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Email exist\",function(){\r",
+                  "    pm.expect(response.email).to.exist;\r",
+                  "});\r",
+                  "pm.environment.set(\"token\", response.accessToken);\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"{{username}}\",\r\n    \"password\":\"{{password}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/auth/login",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\",function(){\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "})\r",
+                  "const response=pm.response.json();\r",
+                  "pm.test(\"products array exists\",function(){\r",
+                  "    \r",
+                  "    pm.expect(response.products).to.be.an(\"array\");\r",
+                  "});\r",
+                  "pm.test(\"Total exist\", function(){\r",
+                  "    pm.expect(response.total).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Products count > 0\",function(){\r",
+                  "    pm.expect(response.products.length).to.be.above(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_URL}}/products",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Product by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\" ,function(){\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "}\r",
+                  ");\r",
+                  "const response=pm.response.json();\r",
+                  "pm.test(\"Product Id exist\",function(){\r",
+                  "pm.expect(response.id).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Product name exist\",function(){\r",
+                  "pm.expect(response.title).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Product price exist\",function(){\r",
+                  "pm.expect(response.price).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Product category exist\", function () {\r",
+                  "    pm.expect(response.category).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Price greater than 0\", function () {\r",
+                  "    pm.expect(response.price).to.be.above(0);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_URL}}/products/{{Id}}",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "products",
+                "{{Id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Create User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\",function(){\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "const response=pm.response.json();\r",
+                  "pm.test(\"User id exist\",function(){\r",
+                  "    pm.expect(response.id).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"firstName exist\",function(){\r",
+                  "    pm.expect(response.firstName).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"firstName Equals\",function(){\r",
+                  "    pm.expect(response.firstName).to.eql(\"Alishba\");\r",
+                  "});\r",
+                  "pm.test(\"Age exist\",function(){\r",
+                  "    pm.expect(response.age).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Gender exist\",function(){\r",
+                  "    pm.expect(response.gender).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Email exist\",function(){\r",
+                  "    pm.expect(response.email).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Phone Number exist\",function(){\r",
+                  "    pm.expect(response.phone).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Username exist\",function(){\r",
+                  "    pm.expect(response.username).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Password exist\",function(){\r",
+                  "    pm.expect(response.password).to.exist;\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"firstName\":\"Alishba\",\r\n   \"lastName\":\"Sadiq\",\r\n   \"age\":25,\r\n    \"gender\": \"Female\",\r\n    \"email\": \"abc@xyz.com\",\r\n    \"phone\": \"1234556\",\r\n    \"username\": \"alishba\",\r\n    \"password\": \"1234@33\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/users/add",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "users",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\",function(){\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "const response=pm.response.json();\r",
+                  "pm.test(\"User id exist\",function(){\r",
+                  "    pm.expect(response.id).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"firstName exist\",function(){\r",
+                  "    pm.expect(response.firstName).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"firstName Equals\",function(){\r",
+                  "    pm.expect(response.firstName).to.eql(\"Updated Name\");\r",
+                  "});\r",
+                  "pm.test(\"Age exist\",function(){\r",
+                  "    pm.expect(response.age).to.exist;});\r",
+                  "\r",
+                  "    pm.test(\"Age greater than 0\",function(){\r",
+                  "    pm.expect(response.age).to.be.above(0);});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"firstName\":\"Updated Name\",\r\n   \"age\":25\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/users/1",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Response has user id\", function () {\r",
+                  "    pm.expect(response.id).to.exist;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Deleted flag is true\", function () {\r",
+                  "    pm.expect(response.isDeleted).to.eql(true);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"firstName\":\"Updated Name\",\r\n   \"age\":25\r\n}"
+            },
+            "url": {
+              "raw": "{{base_URL}}/users/1",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "Add products to Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\",function(){\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "const response=pm.response.json();\r",
+                  "pm.test(\"Cart Id exist\",function(){\r",
+                  "    pm.expect(response.id).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"User Id exist\",function(){\r",
+                  "    pm.expect(response.userId).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Products array exist\",function(){\r",
+                  "    pm.expect(response.products).to.be.an(\"array\");\r",
+                  "});\r",
+                  "pm.test(\"Total exist\",function(){\r",
+                  "    pm.expect(response.total).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Product Quantity exist\",function(){\r",
+                  "    pm.expect(response.totalQuantity).to.exist;\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userId\": 8,\r\n    \"products\": [\r\n      {\r\n        \"id\": 330,\r\n        \"quantity\": 89\r\n      },\r\n      {\r\n        \"id\": 100,\r\n        \"quantity\": 23\r\n      }\r\n    ]\r\n  \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/carts/add",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "carts",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\",function(){\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "const response=pm.response.json();\r",
+                  "pm.test(\"Cart Id exist\", function(){\r",
+                  "    pm.expect(response.id).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Products array exist\",function(){\r",
+                  "    pm.expect(response.products).to.be.an(\"array\");\r",
+                  "});\r",
+                  "pm.test(\"Total exist\",function(){\r",
+                  "    pm.expect(response.total).to.exist;\r",
+                  "});\r",
+                  "pm.test(\"Product Quantity exist\",function(){\r",
+                  "    pm.expect(response.totalQuantity).to.exist;\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/carts/1",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "carts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Carts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\",function(){\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const response=pm.response.json();\r",
+                  "pm.test(\"Carts array  exist\", function(){\r",
+                  "    pm.expect(response.carts).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Carts length > 0 \", function(){\r",
+                  "    pm.expect(response.carts.length).to.be.above(0);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_URL}}/carts",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
