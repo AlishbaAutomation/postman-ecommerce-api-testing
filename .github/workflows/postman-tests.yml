@@ -1,0 +1,20 @@
+name: Run Newman Tests
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  newman-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Newman
+        run: npm install -g newman
+
+      - name: Run Postman Collection
+        run: |
+          newman run "E-Commerce API Testing Project.postman_collection.json" -e "QA.postman_environment.json"
